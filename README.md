@@ -6,7 +6,7 @@ The model reads a question in plain English and writes a SQL query. The query is
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aymanmeu0/RL_NL2SQL/blob/main/RL_NL2SQL.ipynb)
 
-> **Status:** work in progress. The model and an empty test database are set up. Training has not started, so there are no results yet.
+> **Note:** this project is under development. The demo works, but the model has not been trained yet. More advanced methods will be added later.
 
 ## The idea
 
@@ -55,16 +55,22 @@ CREATE TABLE users (id INTEGER, name TEXT, age INTEGER)
 SELECT COUNT(*) FROM users WHERE age > 30;
 ```
 
-## Roadmap
+## What works now
 
-- [x] Load the model and tokenizer
-- [x] Define the first question and table schema
-- [x] Create an in-memory SQLite database
-- [ ] Create the table and add sample data
-- [ ] Generate SQL with the model
-- [ ] Run the SQL safely and compare results
-- [ ] Build the reward function
-- [ ] Measure the model's accuracy before training
+The notebook is a small demo of the full idea, without Spider:
+
+- Qwen reads a question and writes a SQL query.
+- A Gymnasium environment runs the query on a read-only SQLite database.
+- The reward is 1 if the result is correct, otherwise 0.
+- Before training, Qwen scored 1.0 over 10 rounds on five easy questions. They are too easy to learn from.
+
+## Next steps
+
+- [ ] Use harder questions from the Spider dataset
+- [ ] Reward balance
+- [ ] Reward size
+- [ ] Sparse vs dense reward
+- [ ] An algorithm for building the best environment
 - [ ] Train with GRPO (Group Relative Policy Optimization)
 - [ ] Compare accuracy before and after training
 
